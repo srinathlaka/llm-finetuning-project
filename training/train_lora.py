@@ -75,7 +75,12 @@ def main():
 
     # 3) Base model
     print("\nLoading base model (TinyLlama)...")
-    model = AutoModelForCausalLM.from_pretrained(MODEL_NAME)
+    model = AutoModelForCausalLM.from_pretrained(
+        MODEL_NAME,
+        device_map="auto",
+        low_cpu_mem_usage=True,
+        torch_dtype="auto"
+    )
     model.resize_token_embeddings(len(tokenizer))
 
     # 4) Attach LoRA
